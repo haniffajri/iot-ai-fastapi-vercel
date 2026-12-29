@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT-AI Monitoring</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+    .alert { border-left: 4px solid #dc2626; background: #fef2f2; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 0.55rem; text-align: left; }
+    button { background: #0f766e; color: #fff; border: 0; padding: 0.55rem 0.9rem; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Monitoring IoT-AI Hybrid</h1>
+  <div class="card" id="aiCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Analisis AI Gemini</strong>
+      <button id="btnAi">Analisis Ulang</button>
+    </div>
+    <p id="aiBox">Memuat...</p>
+  </div>
+  <div class="card">
+    <strong>Log Sensor Terbaru</strong>
+    <table>
+      <thead><tr><th>Waktu</th><th>Device</th><th>pH</th><th>Moisture</th><th>UV</th><th>Pompa</th><th>UV Lamp</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
