@@ -22,7 +22,7 @@ async def reload_model(x_admin_token: str = Header(default="")):
 async def predict(payload: SensorPayload):
     # ... logika predict & insert Supabase yang sudah ada ...
     ...
-
+# test
 # Daftarkan di root DAN di /api
 app.include_router(router)
 app.include_router(router, prefix="/api")
