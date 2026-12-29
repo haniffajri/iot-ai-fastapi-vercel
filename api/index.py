@@ -1,19 +1,28 @@
-import os
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import APIRouter, FastAPI, Header, HTTPException, Request
 
-app = FastAPI()
-ADMIN_TOKEN = os.environ.get("ADMIN_RELOAD_TOKEN", "").strip()
+app = FastAPI(title="IoT-AI Hybrid API")
+router = APIRouter()
 
-@app.get("/")
-@app.get("/api")
-@app.get("/api/health")
-@app.get("/health")
-def health():
-    return {"ok": True, "routes": [r.path for r in app.routes]}
+@router.get("/")
+@router.get("/health")
+async def health(request: Request):
+    return {
+        "ok": True,
+        "received_path": str(request.url.path),
+        "model_loaded": MODEL is not None,
+    }
 
-@app.post("/api/reload-model")
-@app.post("/reload-model")
-def reload_model(x_admin_token: str = Header(default="")):
+@router.post("/reload-model")
+async def reload_model(x_admin_token: str = Header(default="")):
     if not ADMIN_TOKEN or x_admin_token != ADMIN_TOKEN:
         raise HTTPException(status_code=401, detail="Unauthorized")
-    return {"reloaded": True}
+    return {"reloaded": await load_model()}
+
+@router.post("/predict")
+async def predict(payload: SensorPayload):
+    # ... logika predict & insert Supabase yang sudah ada ...
+    ...
+
+# Daftarkan di root DAN di /api
+app.include_router(router)
+app.include_router(router, prefix="/api")
